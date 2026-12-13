@@ -1,0 +1,34 @@
+schema_version: 1
+rules:
+  - id: SMB-001
+    action: allow
+    source: managed-workstations
+    destination: approved-file-service-vips
+    service: tcp-445
+    purpose: managed user file access
+    owner: example-data-owner
+    logging: session
+    review_days: 90
+  - id: SMB-002
+    action: allow
+    source: scanner-01
+    destination: ingestion-server-01
+    service: tcp-445
+    purpose: controlled scan drop
+    owner: example-workflow-owner
+    logging: all-sessions
+    expires: 2027-01-31
+  - id: SMB-900
+    action: deny
+    source: internal-zones
+    destination: internet
+    service: tcp-445
+    purpose: prevent Internet SMB
+    logging: alert
+  - id: SMB-901
+    action: deny
+    source: user-zones
+    destination: user-zones
+    service: tcp-445
+    purpose: prevent peer-to-peer SMB
+    logging: sampled

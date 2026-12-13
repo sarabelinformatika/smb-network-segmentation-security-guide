@@ -1,0 +1,28 @@
+schema_version: 1
+applies_to:
+  server: supported-windows-server
+  client: managed-windows-client
+policy_intent:
+  smb1: disabled
+  signing:
+    server_required: true
+    client_required: true
+    compatibility_audit_first: true
+  encryption:
+    sensitive_shares_required: true
+    cross_untrusted_network_required: true
+  guest_access: disabled
+  ntlm:
+    target_state: blocked-for-smb
+    prerequisites:
+      - dependency audit complete
+      - dns and spn validated
+      - exceptions approved
+  inbound_client_smb: denied
+  outbound_internet_smb: denied
+validation:
+  - negotiated dialect
+  - signed session state
+  - encrypted session state
+  - authentication package
+  - approved source and destination

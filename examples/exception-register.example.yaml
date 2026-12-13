@@ -1,0 +1,16 @@
+schema_version: 1
+exceptions:
+  - id: EX-SMB-001
+    asset: example-legacy-scanner
+    owner: example-business-owner
+    unsupported_control: requires legacy SMB behavior
+    approved_path: legacy-scanner-to-ingestion-gateway-only
+    compensating_controls:
+      - isolated legacy VLAN
+      - no Internet access
+      - fixed source and destination
+      - session logging and alerting
+      - dedicated non-interactive identity
+    review_date: 2027-01-15
+    expires: 2027-03-31
+    replacement_plan: replace device and remove exception

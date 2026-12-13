@@ -1,0 +1,38 @@
+schema_version: 1
+environment: example-only
+zones:
+  - id: user-managed
+    cidrs:
+      - 192.0.2.0/25
+    smb_role: client
+    trust: managed-endpoint
+  - id: file-services
+    cidrs:
+      - 198.51.100.0/27
+    smb_role: server
+    trust: protected-service
+  - id: management
+    cidrs:
+      - 198.51.100.32/28
+    smb_role: administrative-client
+    trust: privileged
+  - id: backup
+    cidrs:
+      - 198.51.100.48/28
+    smb_role: product-specific
+    trust: recovery
+  - id: print-iot
+    cidrs:
+      - 203.0.113.0/27
+    smb_role: restricted-client
+    trust: embedded
+  - id: legacy
+    cidrs:
+      - 203.0.113.32/28
+    smb_role: exception-only
+    trust: untrusted
+defaults:
+  inter_zone: deny
+  internet_tcp_445: deny
+  client_to_client_tcp_445: deny
+  log_denies: true

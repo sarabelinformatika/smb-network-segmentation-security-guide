@@ -1,0 +1,24 @@
+schema_version: 1
+shares:
+  - name: example-finance
+    owner: example-finance-owner
+    classification: confidential
+    access_based_enumeration: true
+    smb_encryption_required: true
+    groups:
+      read: GG-Finance-Read
+      modify: GG-Finance-Modify
+      admin: GG-FileService-Admins
+    prohibited:
+      - guest
+      - anonymous
+      - direct-user-aces
+    review_days: 90
+  - name: example-scan-drop
+    owner: example-workflow-owner
+    classification: internal
+    source_hosts:
+      - scanner-01
+    service_identity: svc-scan-example
+    processing_identity: svc-ingest-example
+    review_days: 30

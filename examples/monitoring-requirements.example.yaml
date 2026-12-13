@@ -1,0 +1,26 @@
+schema_version: 1
+detections:
+  - id: SMB-DET-001
+    condition: outbound tcp 445 to Internet
+    severity: high
+    owner: network-security
+  - id: SMB-DET-002
+    condition: client-to-client tcp 445
+    severity: medium
+    owner: endpoint-security
+  - id: SMB-DET-003
+    condition: new source to file-service zone
+    severity: medium
+    owner: soc
+  - id: SMB-DET-004
+    condition: smb1, guest, unsigned, or policy-violating unencrypted session
+    severity: high
+    owner: platform-security
+  - id: SMB-DET-005
+    condition: user or service identity accesses abnormal number of shares
+    severity: high
+    owner: soc
+health:
+  maximum_collection_lag_minutes: 10
+  alert_on_log_gap: true
+  evidence_retention_days: 180
