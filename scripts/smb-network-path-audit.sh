@@ -64,6 +64,8 @@ for port in 445 139; do
       printf 'TCP %s: not reachable or filtered\n' "$port"
     fi
   elif command -v timeout >/dev/null 2>&1; then
+    # The positional parameters are intentionally expanded by the inner Bash process.
+    # shellcheck disable=SC2016
     if timeout "$timeout_seconds" bash -c 'exec 3<>/dev/tcp/$1/$2' _ "$target" "$port" 2>/dev/null; then
       printf 'TCP %s: reachable\n' "$port"
     else
